@@ -71,7 +71,7 @@ route = default
 - **Full tunnel** is what you want for privacy / censorship circumvention. Pair it with `tunnel-all-dns = true` so DNS can't leak outside the tunnel.
 - **Split tunnel** is for reaching specific internal networks while leaving general browsing on the local link.
 
-> **Routers (e.g. Keenetic) and full tunnel:** even when the server pushes `route = default`, a router won't necessarily send its own/its LAN's traffic through the tunnel — that's a router-side **policy-based routing** decision you configure on the router. See [Clients and Devices#keenetic-routers](Clients-and-Devices#keenetic-routers).
+> **Routers (e.g. Keenetic / Netcraze) and full tunnel:** even when the server pushes `route = default`, a router won't necessarily send its own/its LAN's traffic through the tunnel — that's a router-side **policy-based routing** decision you configure on the router. See [Clients and Devices](Clients-and-Devices#keenetic-and-netcraze-routers).
 
 ## IPv6
 

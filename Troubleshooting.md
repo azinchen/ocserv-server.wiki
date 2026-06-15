@@ -46,7 +46,7 @@ Authentication succeeded but traffic doesn't flow. Check, in order:
 2. **Subnet mismatch?** `VPN_SUBNET` (container) **must** equal `ipv4-network`/`ipv4-netmask` (`ocserv.conf`). A mismatch means client IPs are never masqueraded. See [Networking NAT and Routing#keep-three-things-in-sync](Networking-NAT-and-Routing#keep-three-things-in-sync).
 3. **Forwarding on?** The host needs `--sysctl net.ipv4.ip_forward=1`. The `init-nat` log will warn if it couldn't enable it.
 4. **Container egress works?** `docker exec ocserv-server ping -c2 1.1.1.1`. If this fails, it's a host/Docker networking problem, not ocserv.
-5. **Router not routing through the tunnel?** For Keenetic and similar, the tunnel can be up while the router still uses its ISP. Configure policy-based routing on the router. See [Clients and Devices#keenetic-routers](Clients-and-Devices#keenetic-routers).
+5. **Router not routing through the tunnel?** For Keenetic / Netcraze and similar, the tunnel can be up while the router still uses its ISP. Configure policy-based routing on the router. See [Clients and Devices](Clients-and-Devices#keenetic-and-netcraze-routers).
 
 ---
 

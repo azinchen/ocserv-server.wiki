@@ -35,9 +35,9 @@ Use the official **OpenConnect** app (or Cisco Secure Client / AnyConnect):
 - Enter username/password.
 - A trusted certificate avoids manual "untrusted cert" prompts.
 
-## Keenetic routers
+## Keenetic and Netcraze routers
 
-Keenetic supports OpenConnect as a client. Notes specific to routers:
+Keenetic supports OpenConnect as a client. **Netcraze** routers are the same hardware/firmware family rebranded for different markets, so everything here applies to them identically. Notes specific to routers:
 
 - Put the **full URL including `/?your-secret`** in the connection's server field.
 - Username/password from `ocpasswd`.
@@ -45,7 +45,7 @@ Keenetic supports OpenConnect as a client. Notes specific to routers:
 
 ### Routing the router's traffic through the VPN
 
-A connected tunnel does **not** automatically send the router's LAN traffic through the VPN. By default Keenetic keeps its ISP as the default route. To actually use the VPN for traffic you configure **connection priorities / policy-based routing** on the router:
+A connected tunnel does **not** automatically send the router's LAN traffic through the VPN. By default these routers keep their ISP as the default route. To actually use the VPN for traffic you configure **connection priorities / policy-based routing** on the router:
 
 - **Per-device policy (recommended for testing):** create a connection-priority profile that uses the OpenConnect connection and assign just one test device to it. Everything else keeps the ISP.
 - **Full tunnel for everyone:** raise the VPN above the ISP in the internet-connection priority list.
