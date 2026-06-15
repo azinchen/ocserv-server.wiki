@@ -74,7 +74,7 @@ This runs after each successful renewal. Active sessions drop briefly while ocse
 
 ## Self-signed certificates (testing only)
 
-For local testing without a domain, use a self-signed cert and have clients pin it rather than disabling verification. The [`ocserv.conf.self-signed`](https://github.com/azinchen/ocserv-server/blob/main/samples/ocserv.conf.self-signed) sample includes full generation steps. Pinning example:
+For local testing without a domain, use a self-signed cert and have clients pin it rather than disabling verification. See [Self-Signed](ocserv-Configuration-Self-Signed) for full generation steps. Pinning example:
 
 ```bash
 FPRINT=$(openssl x509 -noout -fingerprint -sha256 \

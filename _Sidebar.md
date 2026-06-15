@@ -6,6 +6,9 @@
 - [[Getting Started]]
 - [[Configuration Reference]]
 - [[ocserv Configuration]]
+- [Basic Standalone](ocserv-Configuration-Basic)
+- [Self-Signed](ocserv-Configuration-Self-Signed)
+- [SWAG Integration](ocserv-Configuration-SWAG-Integration)
 
 **Operating**
 - [[User Management]]

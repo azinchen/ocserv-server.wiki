@@ -18,13 +18,13 @@ cd ocserv-server
 
 ## 2. Provide a configuration
 
-The container ships a default `ocserv.conf` template that it copies in on first start if none exists, but you almost always want to start from one of the maintained samples in the [repository `samples/` directory](https://github.com/azinchen/ocserv-server/tree/main/samples):
+The container ships a default `ocserv.conf` template that it copies in on first start if none exists, but you almost always want to start from one of the documented configuration variants:
 
-| Sample | Use it for |
+| Variant | Use it for |
 |---|---|
-| `ocserv.conf.basic` | Standalone server, you supply certs |
-| `ocserv.conf.self-signed` | Local testing with a self-signed cert |
-| `ocserv.conf.swag-integration` | Production behind SWAG / Let's Encrypt |
+| [Basic Standalone](ocserv-Configuration-Basic) | Standalone server, you supply certs |
+| [Self-Signed](ocserv-Configuration-Self-Signed) | Local testing with a self-signed cert |
+| [SWAG Integration](ocserv-Configuration-SWAG-Integration) | Production behind SWAG / Let's Encrypt |
 
 Copy one to `volumes/config/ocserv.conf` and edit it (domain, subnet, cert paths). See [[ocserv Configuration]] for what the directives mean.
 

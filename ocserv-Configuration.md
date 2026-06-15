@@ -31,13 +31,13 @@ docker run --rm \
 
 Lines beginning with `note:` are informational. Anything else (`error:`) is a real problem — fix it before restarting.
 
-## Start from a sample
+## Start from a configuration variant
 
-The repo's [`samples/`](https://github.com/azinchen/ocserv-server/tree/main/samples) directory has three maintained, validated configs:
+Three maintained, validated configurations are documented in their own pages. Pick the one that matches your deployment:
 
-- **`ocserv.conf.basic`** — standalone, you supply certs.
-- **`ocserv.conf.self-signed`** — testing with a self-signed cert (includes generation steps).
-- **`ocserv.conf.swag-integration`** — production with SWAG/Let's Encrypt + camouflage.
+- **Standalone** — see [Basic Standalone](ocserv-Configuration-Basic)
+- **Self-signed certs (testing only)** — see [Self-Signed](ocserv-Configuration-Self-Signed)
+- **Behind SWAG / Let's Encrypt** — see [SWAG Integration](ocserv-Configuration-SWAG-Integration)
 
 ## Key directives explained
 
