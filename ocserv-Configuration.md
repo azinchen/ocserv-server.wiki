@@ -25,7 +25,7 @@ The image includes ocserv's config tester. Validate a config without starting th
 docker run --rm \
   -v ./volumes/config:/etc/ocserv:ro \
   --entrypoint /usr/sbin/ocserv \
-  ghcr.io/azinchen/ocserv-server:dev \
+  azinchen/ocserv-server:latest \
   -t -c /etc/ocserv/ocserv.conf
 ```
 

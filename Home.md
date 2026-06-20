@@ -10,9 +10,9 @@ It speaks the OpenConnect/Cisco AnyConnect SSL-VPN protocol, so it works with th
 
 ## What you get
 
-- **ocserv 1.5.0** built from source on **Alpine 3.24.0** (Meson build, nftables firewall backend)
+- **ocserv** built from source on **Alpine Linux** (Meson build, nftables firewall backend)
 - **Automatic NAT & forwarding** — the container sets up masquerading for your VPN subnet on startup
-- **s6-overlay 3.2.3.0** supervision — clean startup ordering, logging, and restarts
+- **s6-overlay** supervision — clean startup ordering, logging, and restarts
 - **Camouflage mode** — hide the VPN behind what looks like an ordinary HTTPS website to defeat DPI / censorship
 - **Reverse-proxy friendly** — designed to share Let's Encrypt certificates with [SWAG](https://github.com/linuxserver/docker-swag)
 - **Multi-arch images** published to GHCR (and Docker Hub for releases)
@@ -48,7 +48,7 @@ docker run -d --name ocserv-server \
   -p 443:443/tcp -p 443:443/udp \
   -e VPN_SUBNET=10.20.0.0/24 \
   -v ./config:/etc/ocserv \
-  ghcr.io/azinchen/ocserv-server:dev
+  azinchen/ocserv-server:latest
 ```
 
 Then create a user and connect — see **[[Getting Started]]**.

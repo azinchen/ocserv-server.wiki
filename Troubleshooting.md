@@ -18,7 +18,7 @@ The `server-cert` / `server-key` paths in `ocserv.conf` don't exist inside the c
 
 ```bash
 docker run --rm -v ./volumes/config:/etc/ocserv:ro \
-  --entrypoint /usr/sbin/ocserv ghcr.io/azinchen/ocserv-server:dev \
+  --entrypoint /usr/sbin/ocserv azinchen/ocserv-server:latest \
   -t -c /etc/ocserv/ocserv.conf
 ```
 

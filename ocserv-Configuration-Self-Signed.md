@@ -156,7 +156,7 @@ It uses `10.99.0.0/24` so the VPN range won't collide with a typical home/office
 ```yaml
 services:
   ocserv:
-    image: ghcr.io/azinchen/ocserv-server:dev
+    image: azinchen/ocserv-server:latest
     container_name: ocserv-vpn
     restart: unless-stopped
     cap_add:

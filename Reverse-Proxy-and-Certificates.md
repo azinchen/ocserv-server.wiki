@@ -23,7 +23,7 @@ Mount SWAG's config directory into ocserv read-only and point the cert directive
 ```yaml
 services:
   ocserv:
-    image: ghcr.io/azinchen/ocserv-server:dev
+    image: azinchen/ocserv-server:latest
     # ...
     ports:
       - 8443:443/tcp        # direct, separate from SWAG's 443

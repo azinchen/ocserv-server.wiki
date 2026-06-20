@@ -130,7 +130,7 @@ openssl x509 -in fullchain.pem -noout -ext subjectAltName
 ```yaml
 services:
   ocserv:
-    image: ghcr.io/azinchen/ocserv-server:dev
+    image: azinchen/ocserv-server:latest
     container_name: ocserv-server
     restart: unless-stopped
     cap_add:

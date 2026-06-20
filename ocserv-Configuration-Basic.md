@@ -101,7 +101,7 @@ banner = "Welcome to OpenConnect VPN Server"
 ```yaml
 services:
   ocserv:
-    image: ghcr.io/azinchen/ocserv-server:dev
+    image: azinchen/ocserv-server:latest
     container_name: ocserv-server
     restart: unless-stopped
     cap_add:

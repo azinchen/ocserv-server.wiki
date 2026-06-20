@@ -6,9 +6,9 @@ How the image is built and what happens when the container starts.
 
 | Layer | What |
 |---|---|
-| Base | Alpine Linux 3.24.0 |
-| Init / supervisor | s6-overlay 3.2.3.0 |
-| VPN | ocserv 1.5.0 (built from source) |
+| Base | Alpine Linux |
+| Init / supervisor | s6-overlay |
+| VPN | ocserv (built from source) |
 | Firewall backend | nftables (`nft`) |
 | Build system | Meson + Ninja |
 
@@ -16,7 +16,7 @@ How the image is built and what happens when the container starts.
 
 The `Dockerfile` uses several stages so the final image stays small and contains no build tooling:
 
-1. **`ocserv-build`** — installs build deps and compiles ocserv 1.5.0 from the upstream tarball with **Meson/Ninja** (ocserv 1.5.0 replaced autotools with Meson). Built with the **nftables** firewall-script backend. Installs into a staging prefix (`/pkg`). The bundled default `ocserv.conf` template is derived from ocserv's `doc/sample.config` with certificate paths normalized to `/etc/ocserv/...`.
+1. **`ocserv-build`** — installs build deps and compiles ocserv from the upstream tarball with **Meson/Ninja**. Built with the **nftables** firewall-script backend. Installs into a staging prefix (`/pkg`). The bundled default `ocserv.conf` template is derived from ocserv's `doc/sample.config` with certificate paths normalized to `/etc/ocserv/...`.
 2. **`s6-fetch`** — downloads the architecture-appropriate s6-overlay release tarballs (it maps Docker's `TARGETARCH` to s6's arch names, so the image is multi-arch).
 3. **`rootfs`** — assembles the container root filesystem: the project's `rootfs/` overlay (s6 service definitions, helper scripts), the s6-overlay files, and the compiled ocserv from `/pkg`. Permissions are normalized here.
 4. **Final runtime** — Alpine + just the runtime libraries (gnutls, libev, nftables, etc.), then the assembled rootfs copied in. `ENTRYPOINT` is s6's `/init`.
