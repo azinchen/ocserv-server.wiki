@@ -15,6 +15,7 @@
 - [[Camouflage Mode]]
 - [[Reverse Proxy and Certificates]]
 - [[Networking NAT and Routing]]
+- [[Gateway Mode]]
 - [[Clients and Devices]]
 
 **Under the hood**

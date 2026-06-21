@@ -93,6 +93,10 @@ docker exec ocserv-server ping -6 -c2 2606:4700:4700::1111
 
 If that fails, leave IPv6 off.
 
+## Routing clients through another VPN
+
+To send client traffic out through an upstream VPN container (e.g. NordVPN) instead of straight out the WAN, set `VPN_GATEWAY`. ocserv then policy-routes the client subnet to that gateway and adds a fail-closed kill switch. See **[[Gateway Mode]]**.
+
 ---
 
-Next: **[[Clients and Devices]]** · **[[Troubleshooting]]**
+Next: **[[Gateway Mode]]** · **[[Clients and Devices]]** · **[[Troubleshooting]]**
