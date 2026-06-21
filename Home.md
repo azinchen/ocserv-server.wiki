@@ -14,6 +14,7 @@ It speaks the OpenConnect/Cisco AnyConnect SSL-VPN protocol, so it works with th
 - **Automatic NAT & forwarding** — the container sets up masquerading for your VPN subnet on startup
 - **s6-overlay** supervision — clean startup ordering, logging, and restarts
 - **Camouflage mode** — hide the VPN behind what looks like an ordinary HTTPS website to defeat DPI / censorship
+- **Gateway mode** — chain clients out through an upstream VPN (e.g. NordVPN) with a fail-closed kill switch
 - **Reverse-proxy friendly** — designed to share Let's Encrypt certificates with [SWAG](https://github.com/linuxserver/docker-swag)
 - **Multi-arch images** published to GHCR (and Docker Hub for releases)
 
@@ -30,6 +31,7 @@ It speaks the OpenConnect/Cisco AnyConnect SSL-VPN protocol, so it works with th
 | Hide the VPN from DPI | **[[Camouflage Mode]]** |
 | Use Let's Encrypt certs via SWAG | **[[Reverse Proxy and Certificates]]** |
 | Understand NAT, routing, full vs split tunnel | **[[Networking NAT and Routing]]** |
+| Route clients out through another VPN (e.g. NordVPN) | **[[Gateway Mode]]** |
 | Connect a client or router | **[[Clients and Devices]]** |
 | See how the image is built internally | **[[Architecture and Internals]]** |
 | Fix a problem | **[[Troubleshooting]]** |
