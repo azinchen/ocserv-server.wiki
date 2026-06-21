@@ -75,7 +75,7 @@ networks:
 
 services:
   nordvpn:
-    image: ghcr.io/azinchen/nordvpn:latest
+    image: azinchen/nordvpn:latest
     cap_add: [NET_ADMIN]
     devices: [/dev/net/tun]
     sysctls:
