@@ -116,6 +116,7 @@ Each named gateway gets its own next-hop guard in the `inet ocserv_gw` nft table
 - **Unmapped users** follow `VPN_GATEWAY` if set, otherwise the container's default route — exactly the classic behavior.
 - **`direct`** is a reserved gateway name: a user mapped to it gets a per-session rule pointing at the **main** routing table, so they exit via the container's default route (the ISP) even when `VPN_GATEWAY` steers everyone else. Note there is deliberately no kill switch for a `direct` user — they behave like a standalone ocserv client. `VPN_GATEWAY=direct` is also accepted as an explicit way to say "unmapped users exit via the ISP" (same as leaving it unset).
 - **IPv6:** give a gateway an IPv6 address in `VPN_GATEWAYS6` and its users' IPv6 is policy-routed the same way. A gateway without one has its users' forwarded IPv6 **dropped**, so it can't bypass the IPv4 rule.
+- **Gateway names** may use letters, digits, `_` and `-` (must not start with `-`); `direct`, `block` and `drop` are reserved. An invalid name fails container startup loudly — ocserv is not started with a half-applied gateway config.
 - **Validation:** referencing an undefined gateway name fails loudly — at container startup for `VPN_USER_GATEWAY`, or at reload time for `VPN_USER_GATEWAY_FILE` (the reload aborts and live sessions are left unchanged).
 - Usernames containing `,` or `=` can't be expressed in the inline `VPN_USER_GATEWAY`; use `VPN_USER_GATEWAY_FILE` (space-separated) if a name contains `=`.
 
@@ -214,6 +215,12 @@ To apply on every save automatically, set **`VPN_USER_GATEWAY_WATCH=1`** — a s
 
 > The connect/disconnect hook is installed whenever `VPN_USER_GATEWAY_FILE` is set, even if the file is empty or absent at startup — so you can start with no mappings and add them entirely at runtime. Named gateways themselves (`VPN_GATEWAYS`) are still fixed at startup; the file changes only *which user uses which existing gateway*.
 
+## Destination bypass
+
+Gateway mode is source-routed: *who* the client is decides where **all** their traffic exits. **Destination bypass** adds the second dimension: traffic to addresses in a named CIDR **pool** escapes the user's gateway and goes to the pool's **target** — direct (the ISP), a *different* named gateway, or blocked entirely. Pools attach per user, per gateway, or to the default; lists can be fetched and hot-reloaded automatically.
+
+It has its own page: **[[Destination Bypass]]**.
+
 ## Upstream requirements (NordVPN example)
 
 The upstream must forward the Docker subnet out its tunnel. The companion [NordVPN image](https://github.com/azinchen/nordvpn) does this with `FORWARD_FROM`:
@@ -283,4 +290,4 @@ docker exec ocserv-server nft list table inet ocserv_gw  # session IPs inside th
 
 ---
 
-Next: **[[Networking NAT and Routing]]** · **[[Troubleshooting]]**
+Next: **[[Destination Bypass]]** · **[[Networking NAT and Routing]]** · **[[Troubleshooting]]**
