@@ -163,7 +163,8 @@ Sources must serve **plain CIDR-per-line** text (ipdeny.com zone files, country-
 
 - a source that can't be fetched — or yields not a single valid CIDR (an HTML error page, a truncated download) — is **ignored with a warning**; the pool is built from the remaining sources;
 - if **every** source of a pool fails, the published list is left untouched (last-known-good);
-- published lists live on the volume, so restarts work offline; at startup only pools with **no published list yet** are fetched immediately (a first boot with an empty volume comes up populated), existing lists are trusted until the interval elapses.
+- published lists live on the volume, so restarts work offline; at startup, pools with **no published list yet** are fetched immediately (a first boot with an empty volume comes up populated), and so are pools whose last successful fetch is already **older than the interval** — so frequent container restarts can't postpone refreshes indefinitely;
+- every successful fetch touches a `.<pool>.stamp` marker next to the list (the list itself is only rewritten when its content changed). `network-diagnostic` shows both ages: `10808 lines (3d old), fetched 2h ago` means the upstream list simply hasn't changed in 3 days while fetching works fine.
 
 Force a refresh any time:
 
@@ -181,6 +182,7 @@ docker exec <container> nft list table inet ocserv_bypass    # pools + subscribe
 docker exec <container> ip rule                              # the fwmark rules at prio 800
 docker exec <container> cat /run/ocserv-vpngw/bypass_targets # pool -> target -> mark
 docker exec <container> cat /run/ocserv-vpngw/bypass_users   # effective per-user map
+docker exec <container> session-report                       # per-session bytes through each pool vs the gateway
 ```
 
 ---
